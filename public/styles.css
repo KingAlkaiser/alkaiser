@@ -1,0 +1,116 @@
+/* Alkaiser: colores y tipografía del manual de imagen */
+@font-face{font-family:Blinker;font-weight:600;font-display:swap;src:url(assets/blinker-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Blinker;font-weight:700;font-display:swap;src:url(assets/blinker-latin-700-normal.woff2) format("woff2")}
+:root{
+  color-scheme:light;
+  --navy:#000080; --white:#ffffff; --sky:#bad7d9; --green:#2d8f61;
+  --ink:#12124a; --sky-soft:#e4f0f1; --line:#c9d3e6;
+  --head:Blinker,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:Helvetica,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,4.3vw,56px);font-weight:700}
+h2{font-size:clamp(32px,3.6vw,46px);font-weight:700}
+h3{font-size:clamp(23px,2.2vw,28px);font-weight:700}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
+.band{padding-block:clamp(56px,8vw,104px)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:58ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:6px;background:var(--navy);color:var(--white);font:600 18px/1.2 var(--head);text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#1a1aa6}
+
+/* Encabezado y portada */
+.hero{position:relative;background:linear-gradient(#cfe4e6,var(--sky));overflow:hidden}
+.top{position:relative;z-index:2;display:flex;align-items:center;gap:32px;padding-block:20px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:12px;font:700 26px/1 var(--head);text-decoration:none;margin-right:auto}
+.top .btn{flex:none}
+.brand svg{flex:none}
+.top nav{display:flex;gap:28px}
+.top nav a{white-space:nowrap;font:600 18px/1 var(--head);text-decoration:none;padding-block:14px}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.pitch{position:relative;z-index:2;padding-top:clamp(20px,4vw,52px);min-height:max(600px,calc(43vw - 10px))}
+.pitch h1{max-width:12.5em}
+.pitch .lead{max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px}
+.acts a:not(.btn){font:600 18px/1.2 var(--head);padding-block:12px;text-underline-offset:6px}
+.scene{position:absolute;right:0;bottom:0;width:max(100%,1240px);height:auto;display:block}
+
+/* La oportunidad */
+.chance{background:var(--navy);color:var(--white)}
+.chance h2{color:var(--white)}
+.chance .wrap,.why .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start}
+.chance .lead{color:#dfe9f5}
+.signs li{padding-block:22px;border-top:1px solid #5b5bb8}
+.signs li:last-child{border-bottom:1px solid #5b5bb8}
+.signs strong{display:block;font:600 clamp(21px,2vw,25px)/1.2 var(--head);color:var(--sky);margin-bottom:6px}
+
+/* Qué hacemos */
+.service{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:16px clamp(24px,4vw,64px);padding-block:clamp(28px,3.4vw,44px);border-top:2px solid var(--navy)}
+.services{margin-top:clamp(32px,4vw,56px)}
+.service li{position:relative;padding-left:26px;margin-bottom:8px;line-height:1.45}
+.service li::before{content:"";position:absolute;left:2px;top:.35em;width:7px;height:12px;border:solid var(--green);border-width:0 3px 3px 0;transform:rotate(40deg)}
+.minor{background:var(--sky-soft);border-top:0;border-radius:8px;padding:28px clamp(20px,3vw,36px);grid-template-columns:minmax(0,4fr) minmax(0,9fr)}
+.minor h3{font-size:clamp(21px,1.9vw,24px)}
+
+/* Metodología HIVE: el tablero del puente y sus pilares */
+.how{background:var(--sky)}
+.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,4vw,60px);border-top:18px solid var(--navy)}
+.deck li{position:relative;padding:32px 28px 8px 34px}
+.deck li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--navy);clip-path:polygon(0 0,100% 0,75% 100%,25% 100%)}
+.deck h3{margin-bottom:10px}
+
+/* Tecnologías */
+.tech{background:#1e6b48;color:var(--white)}
+.tech h2{color:var(--white)}
+.tech dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:clamp(32px,4vw,56px) 0 0}
+.tech dt{font:600 18px/1.3 var(--head);color:#d5ecdf;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #6fae8f}
+.tech dd{margin:0 0 6px;font:700 clamp(25px,2.6vw,34px)/1.2 var(--head)}
+.tech .note{margin-top:32px;font-size:14px;color:#d5ecdf}
+
+/* Por qué */
+.why li{padding-block:24px;border-top:1px solid var(--line)}
+.why li:first-child{padding-top:0;border-top:0}
+.why li p{margin-top:8px}
+
+/* Contacto y pie */
+.contact{position:relative;background:var(--navy);color:var(--white);overflow:hidden}
+.contact h2{color:var(--white);max-width:15em}
+.contact .wrap{position:relative;z-index:1}
+.contact .lead{color:#dfe9f5;max-width:34em}
+.mail{display:inline-block;margin-top:28px;color:var(--white);font:700 clamp(28px,5vw,56px)/1.15 var(--head);text-decoration-thickness:3px;text-underline-offset:10px;text-decoration-color:var(--green)}
+.contact .acts .btn{background:var(--white);color:var(--navy)}
+.contact .acts .btn:hover{background:var(--sky)}
+.contact .mark{position:absolute;right:4vw;top:-6%;height:128%;width:auto}
+footer{background:var(--navy);color:#dfe9f5;font-size:15px}
+footer .wrap{border-top:1px solid #5b5bb8;padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+footer a{color:inherit}
+footer .wrap{max-width:1128px}
+
+@media(max-width:1080px){
+  .pitch{min-height:0;padding-bottom:24px}
+  .pitch h1,.pitch .lead{max-width:none}
+  .scene{position:relative;right:auto;width:max(100%,780px);max-width:none;margin-left:min(0px,calc(100vw - 780px))}
+}
+@media(max-width:900px){
+  .top nav{display:none}
+  .chance .wrap,.why .wrap,.service,.minor{grid-template-columns:minmax(0,1fr)}
+  .deck,.tech dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deck li{padding-bottom:32px}
+}
+@media(max-width:640px){
+  .top .btn{min-height:44px;padding-inline:18px;font-size:17px}
+  /* En teléfono el tablero gira y los pasos bajan por el pilar */
+  .deck{grid-template-columns:minmax(0,1fr);border-top:0;border-left:14px solid var(--navy)}
+  .deck li{padding:0 0 32px 26px}
+  .deck li:last-child{padding-bottom:0}
+  .tech dl{grid-template-columns:minmax(0,1fr);gap:28px}
+  .deck li::before{top:12px;bottom:auto;width:16px;height:6px;clip-path:none}
+  .contact .mark{right:-30px;opacity:.7}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
