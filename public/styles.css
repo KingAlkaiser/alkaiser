@@ -122,6 +122,8 @@ canvas{display:block;image-rendering:pixelated}
 footer{background:var(--navy);color:#dfe9f5;font-size:15px}
 footer .wrap{border-top:1px solid #5b5bb8;padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 footer a{color:inherit}
+footer address{flex-basis:100%;margin-bottom:14px;font-style:normal;line-height:1.55}
+footer address strong{display:block;font:600 18px/1.4 var(--head);color:var(--white)}
 footer .wrap{max-width:1128px}
 
 @media(max-width:1080px){
