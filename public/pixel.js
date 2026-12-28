@@ -69,6 +69,7 @@ function logo(b, x0, y0, alto, c) {
 /* Letras de 3 x 5 para los letreros del puente */
 const LETRAS = {
   A: ['.w.', 'w.w', 'www', 'w.w', 'w.w'], B: ['ww.', 'w.w', 'ww.', 'w.w', 'ww.'], C: ['.ww', 'w..', 'w..', 'w..', '.ww'], E: ['www', 'w..', 'ww.', 'w..', 'www'],
+  D: ['ww.', 'w.w', 'w.w', 'w.w', 'ww.'], G: ['.ww', 'w..', 'w.w', 'w.w', '.ww'], L: ['w..', 'w..', 'w..', 'w..', 'www'], M: ['w...w', 'ww.ww', 'w.w.w', 'w...w', 'w...w'], U: ['w.w', 'w.w', 'w.w', 'w.w', 'www'],
   I: ['w', 'w', 'w', 'w', 'w'], N: ['w..w', 'ww.w', 'w.ww', 'w..w', 'w..w'], O: ['.w.', 'w.w', 'w.w', 'w.w', '.w.'], P: ['ww.', 'w.w', 'ww.', 'w..', 'w..'],
   R: ['ww.', 'w.w', 'ww.', 'w.w', 'w.w'], S: ['.ww', 'w..', '.w.', '..w', 'ww.'], T: ['www', '.w.', '.w.', '.w.', '.w.'], V: ['w.w', 'w.w', 'w.w', 'w.w', '.w.'], Z: ['www', '..w', '.w.', 'w..', 'www']
 };
@@ -139,14 +140,16 @@ const BARCO = [
 ];
 
 /* ---------- Portada: el puente con la forma del logotipo ---------- */
-const LETREROS = ['VENTAS', 'SERVICIO', 'COBRANZA', 'REPORTES'];
+const LETREROS = ['AGENTES', 'AUTOMATIZACIONES', 'IMPLEMENTACIONES', 'DESARROLLOS'];
+/* Los letreros usan todo el tablero: una fila si caben, y si no, dos o tres. Las palabras nunca se cortan */
+const FILAS = [[[0, 1, 2, 3], 8], [[0, 1], [2, 3], 5], [[0, 1], [2], [3], 5]].map(f => ({ filas: f.slice(0, -1), aire: f[f.length - 1] }));
 const ruido = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
 function portada(W, H, { apilada, noche }) {
   const P = noche ? NOCHE : DIA, alto = Math.round(apilada ? Math.min(W * .6, 104) : Math.min(W * .33, H * .7)), e = alto / 100;
-  const der = Math.round(W * (apilada ? .43 : .63)), ini = der - 5, fin = W - 4, suma = LETREROS.reduce((n, p) => n + ancho(p), 0);
-  const unaFila = fin - ini >= suma + 12, tabH = unaFila ? 11 : 18, aguaH = 17, yT = H - aguaH - tabH, izq = Math.round(der - 58.2 * e), cima = yT - alto + 1;
+  const der = Math.round(W * (apilada ? .43 : .63)), fin = W - 4, orilla = W < 140 ? 3 : Math.round(W * .05), suma = f => f.reduce((n, i) => n + ancho(LETREROS[i]), 0);
+  const { filas } = FILAS.find(o => o.filas.every(f => suma(f) + o.aire * (f.length - 1) <= W - orilla * 2)) || FILAS[2], tabH = 3 + filas.length * 8, aguaH = 17, yT = H - aguaH - tabH, izq = Math.round(der - 58.2 * e), cima = yT - alto + 1;
 
   /* Fondo fijo: cielo con tramado, sol o luna, estrellas */
   const fondo = new Lienzo(W, H), hor = yT;
@@ -181,9 +184,11 @@ function portada(W, H, { apilada, noche }) {
   for (const q of cables) frente.linea(...q, P.cable);
   logo(frente, izq, cima, alto, P.torre);
   frente.r(0, yT, W, tabH, P.tablero); frente.r(0, yT, W, 1, P.borde);
-  const centros = [];
-  if (unaFila) { const g = (fin - ini - suma) / 3; let x = ini; for (const p of LETREROS) { texto(frente, p, Math.round(x), yT + 3); centros.push(x + ancho(p) / 2); x += ancho(p) + g; } }
-  else LETREROS.forEach((p, i) => { const c = i % 2 ? fin - 31 : ini - 4; texto(frente, p, Math.round(c), yT + (i < 2 ? 3 : 11)); centros.push(c + ancho(p) / 2); });
+  filas.forEach((f, k) => {
+    const g = f.length > 1 ? (W - orilla * 2 - suma(f)) / (f.length - 1) : 0; let x = f.length > 1 ? orilla : (W - suma(f)) / 2;
+    for (const i of f) { texto(frente, LETREROS[i], Math.round(x), yT + 3 + k * 8); x += ancho(LETREROS[i]) + g; }
+  });
+  const centros = [.14, .4, .66, .92].map(k => der + (fin - der) * k);
 
   const nubes = [[.08, .12, 1, .8], [.42, .04, .8, 1.3], [.66, .1, 1.2, 1], [.93, .02, .9, .6]].map(([x, y, s, v]) => [x * (W + 60), Math.round((apilada ? 0 : 8) + y * hor), s, v]);
   const nube = (b, x, y, s) => { const w = Math.round(26 * s); b.r(x + 4, y + 3, w - 8, 3, P.nube); b.r(x, y + 5, w, 3, P.nube); b.r(x + 8, y, Math.round(w * .38), 4, P.nube); b.r(x + 2, y + 7, w - 3, 1, P.nubeS); b.r(x + 7, y + 8, w - 14, 1, P.nubeS); };
