@@ -151,6 +151,9 @@ footer .wrap{max-width:1128px}
 /* Aviso de Privacidad: línea breve junto al correo y página completa */
 .breve{margin-top:28px;max-width:62em;font-size:15px;line-height:1.55;color:#dfe9f5}
 .breve a{color:var(--white)}
+/* Fondo liso para que la abeja y el puente no crucen el texto */
+@media(max-width:1500px){.breve{background:var(--navy);box-shadow:0 0 0 8px var(--navy)}}
+@media(max-width:1000px){.breve{box-shadow:0 -20px 0 20px var(--navy),0 60px 0 20px var(--navy)}}
 .portadilla{background:linear-gradient(#a8d0d6,#e6f2f3)}
 .titular{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:clamp(20px,4vw,48px) clamp(40px,6vw,72px)}
 .titular .lead{max-width:34em}
