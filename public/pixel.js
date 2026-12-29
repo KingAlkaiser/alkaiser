@@ -314,7 +314,19 @@ function paso(ms) {
 requestAnimationFrame(paso);
 
 const bPausa = document.getElementById('pausa'), bNoche = document.getElementById('noche');
-const rotula = () => { bPausa.textContent = pausa ? 'Animar' : 'Pausar'; bNoche.textContent = noche ? 'Ver de día' : 'Ver de noche'; document.documentElement.classList.toggle('quieto', pausa); portadaEl.classList.toggle('noche', noche); };
+/* Cada botón muestra lo que hará: su icono de 9 x 9 y su nombre cambian juntos */
+const MANDO = {
+  pausa: ['.........', '.###.###.', '.###.###.', '.###.###.', '.###.###.', '.###.###.', '.###.###.', '.###.###.', '.........'],
+  anima: ['.##......', '.###.....', '.#####...', '.######..', '.########', '.######..', '.#####...', '.###.....', '.##......'],
+  luna: ['...####..', '..###....', '.###.....', '.###.....', '.###.....', '.####...#', '.########', '..######.', '...####..'],
+  sol: ['....#....', '.#.....#.', '...###...', '..#####..', '#.#####.#', '..#####..', '...###...', '.#.....#.', '....#....']
+};
+const mando = (el, icono, nombre) => {
+  const d = MANDO[icono].map((f, y) => [...f].map((c, x) => c === '#' ? `M${x} ${y}h1v1h-1z` : '').join('')).join('');
+  el.innerHTML = `<svg viewBox="0 0 9 9" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`;
+  el.setAttribute('aria-label', nombre); el.title = nombre;
+};
+const rotula = () => { mando(bPausa, pausa ? 'anima' : 'pausa', pausa ? 'Reanudar la animación' : 'Pausar la animación'); mando(bNoche, noche ? 'sol' : 'luna', noche ? 'Ver de día' : 'Ver de noche'); document.documentElement.classList.toggle('quieto', pausa); portadaEl.classList.toggle('noche', noche); };
 bPausa.addEventListener('click', () => { pausa = !pausa; rotula(); });
 bNoche.addEventListener('click', () => { noche = !noche; rotula(); prepara(vistas.find(v => v.el.dataset.px === 'portada')); });
 quieto.addEventListener('change', () => { pausa = quieto.matches; rotula(); });

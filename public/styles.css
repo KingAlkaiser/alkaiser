@@ -28,6 +28,7 @@ a{color:var(--navy)}
 .btn.claro{background:var(--white);color:var(--navy)}
 .btn.claro:hover{background:var(--sky-soft)}
 .btn:focus-visible,.mandos button:focus-visible{outline-offset:-6px;outline-color:#6fc79a}
+.noche .mandos button:focus-visible{outline-color:var(--green)}
 canvas{display:block;image-rendering:pixelated}
 
 /* Encabezado y portada */
@@ -50,8 +51,11 @@ canvas{display:block;image-rendering:pixelated}
 .acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px}
 .mandos{position:absolute;z-index:2;left:0;right:0;bottom:4px;display:flex;gap:10px}
 .mandos[hidden]{display:none}
-.mandos button{min-height:44px;padding:8px 16px;border:0;clip-path:var(--muesca);background:var(--navy);color:var(--white);font:600 16px/1 var(--head);cursor:pointer}
+.mandos button{display:grid;place-items:center;width:56px;height:52px;padding:0;border:0;clip-path:var(--muesca);background:var(--navy);color:var(--white);cursor:pointer}
 .mandos button:hover{background:#1a1aa6}
+.mandos svg{display:block;width:27px;height:27px}
+.noche .mandos button{background:var(--white);color:var(--navy)}
+.noche .mandos button:hover{background:var(--sky)}
 
 /* Orillas en pixeles: cada franja se deshace en la siguiente */
 .band{position:relative}
@@ -127,6 +131,7 @@ footer address strong{display:block;font:600 18px/1.4 var(--head);color:var(--wh
 footer .wrap{max-width:1128px}
 
 @media(max-width:1080px){
+  .mandos button{height:44px}
   .pitch{min-height:0;padding-bottom:calc(min(60vw,312px) + 140px)}
   .pitch h1,.pitch .lead{max-width:none}
   .pitch .lead{max-width:34em}
