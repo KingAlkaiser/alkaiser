@@ -259,6 +259,7 @@ function contacto(W, H) {
 }
 
 /* ---------- Iconos de 20 x 18 ---------- */
+const TELEFONO = ['..nnn.......', '.nnnnn......', '.nnnnn......', '.nnnn.......', '.nnn........', '..nnn.......', '..nnnn..nn..', '...nnnnnnnn.', '....nnnnnnnn', '.....nnnnnnn', '......nnnnn.', '.......nnn..'];
 const ICONO = {
   lugares(b, t) { [[0, 1], [12, 0], [6, 10]].forEach(([x, y], i) => { const on = Math.floor(t * 1.2) % 3 === i; b.r(x, y, 8, 7, C.s); b.r(x + 1, y + 1, 6, 4, on ? C.g : C.q); if (on) { b.r(x + 2, y + 2, 3, 1, C.w); b.r(x + 2, y + 4, 4, 1, C.w); } }); },
   papeles(b, t) { const n = Math.floor(t * 1.5) % 6; for (let i = 0; i <= n; i++) { b.r(2 + (i % 2), 15 - i * 2, 13, 2, C.w); b.r(2 + (i % 2), 16 - i * 2, 13, 1, C.s); } const y = 11 - n * 2 + (Math.floor(t * 6) % 2); b.r(12, y - 4 + 3, 2, 2, C.w); b.r(14, y - 3, 2, 3, C.a); b.r(16, y - 5, 2, 3, C.a); },
@@ -266,6 +267,9 @@ const ICONO = {
   crm(b, t) { b.r(0, 2, 20, 14, C.n); b.r(1, 3, 18, 12, C.l); b.r(3, 5, 4, 4, C.n); b.r(2, 10, 6, 4, C.n); const n = Math.floor(t * 1.5) % 5; for (let i = 0; i < 3; i++) { b.r(10, 5 + i * 3, 5, 1, C.m); if (n > i) { b.r(16, 5 + i * 3, 2, 1, C.g); b.r(17, 4 + i * 3, 1, 1, C.g); } } },
   abeja(b, t) { abeja(b, 3, 1 + Math.round(Math.sin(t * 2.6) * 1), t, false, CAJA); },
   bloques(b, t) { const T = (t * .8) % 5, p = [[2, 11, C.n], [8, 11, C.g], [14, 11, C.n], [5, 5, C.g], [11, 5, C.n]]; p.forEach(([x, y, c], i) => { const c2 = T - i * .7; if (c2 < 0 && i) return; const yy = i ? Math.min(y, Math.round(-6 + c2 * 30)) : y; b.r(x, yy, 5, 5, c); b.r(x + 1, yy + 1, 2, 1, c === C.g ? C.a : C.b); }); b.r(1, 16, 19, 1, C.m); },
+  carta(b, t) { const y = 4 + (Math.floor(t * 2) % 2); b.r(0, y, 18, 13, C.n); b.r(1, y + 1, 16, 11, C.w); for (let i = 0; i < 7; i++) { b.r(1 + i, y + 1 + i, 2, 1, C.n); b.r(15 - i, y + 1 + i, 2, 1, C.n); } b.r(15, y - 3, 5, 5, C.g); b.r(17, y - 2, 1, 3, C.w); },
+  llamada(b, t) { const n = Math.floor(t * 2.5) % 4; b.f(TELEFONO, n ? 1 : 0, 5); if (n > 0) { b.r(10, 7, 2, 1, C.g); b.r(12, 8, 1, 2, C.g); } if (n > 1) { b.r(10, 4, 3, 1, C.g); b.r(13, 5, 2, 1, C.g); b.r(15, 6, 1, 4, C.g); } if (n > 2) { b.r(10, 1, 4, 1, C.g); b.r(14, 2, 2, 1, C.g); b.r(16, 3, 2, 2, C.g); b.r(18, 5, 1, 5, C.g); } },
+  propuesta(b, t) { b.r(2, 0, 14, 18, C.n); b.r(3, 1, 12, 16, C.w); b.r(5, 3, 5, 2, C.n); const n = (t * 9) % 60; for (let i = 0; i < 3; i++) b.r(5, 7 + i * 2, Math.max(0, Math.min(8, Math.floor(n - i * 8))), 1, C.m); if (n > 28) { b.r(10, 11, 9, 7, C.g); b.r(12, 14, 1, 1, C.w); b.r(13, 15, 1, 1, C.w); b.r(14, 14, 1, 1, C.w); b.r(15, 13, 1, 1, C.w); b.r(16, 12, 1, 1, C.w); } },
   barras(b, t) { b.r(0, 1, 20, 16, C.n); b.r(1, 4, 18, 12, C.w); for (let i = 0; i < 5; i++) b.r(2 + i * 4, 0, 1, 3, C.s); [4, 6, 5, 8, 10].forEach((h, i) => { const n = Math.min(h, Math.max(1, Math.round(((t * .9) % 4) * 8 - i * 2))); b.r(3 + i * 3, 15 - n, 2, n, i === 4 ? C.g : C.n); }); }
 };
 

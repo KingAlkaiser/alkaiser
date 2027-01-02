@@ -66,7 +66,8 @@ canvas{display:block;image-rendering:pixelated}
 .how{--antes:var(--white)}
 .tech{--antes:var(--sky)}
 .why{--antes:#1e6b48}
-.contact{--antes:var(--white)}
+.start{--antes:var(--white)}
+.contact{--antes:var(--sky-soft)}
 .icono{width:80px;height:72px;flex:none}
 
 /* La oportunidad */
@@ -115,6 +116,13 @@ canvas{display:block;image-rendering:pixelated}
 .why li:first-child{padding-top:0;border-top:0}
 .why li p{margin-top:8px}
 
+/* Cómo empezamos: tres pasos unidos por un camino de pixeles */
+.start{background:var(--sky-soft)}
+.start ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(32px,4vw,56px)}
+.start li{position:relative}
+.start li:not(:last-child)::before{content:"";position:absolute;left:96px;right:calc(16px - clamp(24px,4vw,64px));top:36px;height:4px;background:linear-gradient(90deg,var(--green) 50%,transparent 50%) 0 0/16px 4px repeat-x}
+.start h3{margin:20px 0 8px}
+
 /* Contacto y pie */
 .contact{position:relative;background:var(--navy);color:var(--white);overflow:hidden}
 .contact h2{color:var(--white);max-width:15em}
@@ -140,6 +148,11 @@ footer .wrap{max-width:1128px}
   .top nav{display:none}
   .chance .wrap,.why .wrap,.service,.minor{grid-template-columns:minmax(0,1fr)}
   .deck,.tech dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .start ol{grid-template-columns:minmax(0,1fr);gap:36px}
+  .start li{min-height:124px;padding-left:104px}
+  .start .icono{position:absolute;left:0;top:0}
+  .start li:not(:last-child)::before{left:38px;right:auto;top:84px;width:4px;height:60px;background:linear-gradient(var(--green) 50%,transparent 50%) 0 0/4px 16px repeat-y}
+  .start h3{margin-top:0}
   .deck li{padding-bottom:32px}
 }
 @media(max-width:640px){
